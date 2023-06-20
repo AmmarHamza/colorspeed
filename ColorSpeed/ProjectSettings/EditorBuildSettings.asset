@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 0
+    path: Assets/Scenes/SampleScene.unity
+    guid: 2cda990e2423bbf4892e6590ba056729
+  - enabled: 1
+    path: Assets/Scenes/MainMenu.unity
+    guid: d7a11826f0872cb4ea2f206dbea80080
+  - enabled: 1
+    path: Assets/Scenes/Settings.unity
+    guid: 34950bb3a3e972047baed3ab72d778da
+  - enabled: 1
+    path: Assets/Scenes/Leaderboard.unity
+    guid: 055bd859cc7968b43ab8ee25e13fb781
+  - enabled: 1
+    path: Assets/Scenes/MainGame.unity
+    guid: b2b931d9ece000e4cb9cc3131b841be2
+  m_configObjects:
+    com.unity.adaptiveperformance.simulator.provider_settings: {fileID: 11400000, guid: e4aae29d5dc367d4eb3b86634fdaeea9, type: 2}
