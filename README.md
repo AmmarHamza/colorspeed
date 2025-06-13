@@ -1,6 +1,34 @@
 # ColorSpeed
 
+## Overview
 
+**ColorSpeed** is a 2D reflex‑based arcade game developed in Unity. The player controls a colored ball that automatically moves upward through a series of rotating, color‑coded barriers. By tapping (or pressing a key), the player cycles the ball’s color through a fixed palette. The goal is to pass through each barrier segment that matches the ball’s current color, avoid mismatches, and rack up as many points as possible before colliding with the wrong color.
+
+## Technical Description
+
+- **Movement & Input**  
+  The ball moves along the Y‑axis at a constant speed (configurable in `PlayerController`). Input is captured via `Input.GetKeyDown("space")` or touch; each tap calls `PlayerController.ChangeColor()`, which cycles through an array of `Color` values and updates the ball’s `SpriteRenderer.color`.
+
+- **Barrier Spawning & Rotation**  
+  `BarrierSpawner` instantiates barrier prefabs at regular Y‑intervals using an `ObjectPooler`. Each barrier is composed of several colored segments. After spawning, each barrier rotates around its center at a randomized speed range (set in the inspector) via the `Barrier` script.
+
+- **Collision & Scoring**  
+  When the ball enters a barrier’s trigger zone, `Barrier.OnTriggerEnter2D` compares the ball’s color to the segment’s color. A match increments the score (tracked by `GameManager`); a mismatch triggers the Game Over sequence. Score is displayed in real time via `UIManager`.
+
+- **Difficulty Scaling**  
+  As the player’s score increases, `GameManager` gradually increases the ball’s upward speed and the barriers’ rotation speeds, creating a progressive challenge curve.
+
+- **Object Pooling**  
+  `ObjectPooler` preloads pools of barrier prefabs to minimize runtime GC and instantiation spikes. When barriers move off the top of the viewport, they’re deactivated and returned to the pool.
+
+- **Audio Management**  
+  `AudioManager` (a persistent singleton) plays background music loops and sound effects for color‑change taps, successful passes, and collisions, via dedicated `AudioSource` components.
+
+- **UI & Game States**  
+  `GameManager` handles the three core states: Menu, Playing, and GameOver. `UIManager` shows the main menu, score HUD, and the Game Over screen (with “Restart” and “Quit” buttons wired up to `GameManager` callbacks).
+
+- **Build Targets & Settings**  
+  Project settings are configured for Windows, macOS, WebGL, and Android. Quality levels, input mappings, and resolution presets are defined under **Project Settings** to ensure consistent behavior across platforms.
 
 ## Getting started
 
